@@ -11,6 +11,10 @@ type Address struct {
 // не отработает, здесь в a копия ссылки, а не сама структура Address
 // чтоб поменять значение, нужно сделать либо мутацию обьекта через a.city
 // либо дереференс и замену обьекта
+/*
+*a = Address{
+		cit
+*/
 func (a *Address) setCity(city string) {
 	a = &Address{
 		city: city,

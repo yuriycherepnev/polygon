@@ -1,10 +1,6 @@
 package main
 
-import (
-	"fmt"
-	"sync"
-)
-
+/*
 type Cache interface {
 	Set(k, v string)
 	Get(k string) (v string, ok bool)
@@ -40,3 +36,4 @@ func main() {
 	mCache.Set("foo", "bar")
 	fmt.Println(mCache.Get("foo"))
 }
+*/

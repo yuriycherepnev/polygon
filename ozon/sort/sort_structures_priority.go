@@ -31,7 +31,7 @@ func main() {
 		priorityB := priorities[issues[j].Type]
 
 		if priorityA != priorityB {
-			return priorityA < priorityB
+			return priorityA > priorityB
 		}
 
 		return issues[i].ID < issues[j].ID
@@ -39,3 +39,17 @@ func main() {
 
 	fmt.Println(issues)
 }
+
+/*
+	sort.Slice(issues, func(i, j int) bool {
+		priorityA := priorities[issues[i].Type]
+		priorityB := priorities[issues[j].Type]
+
+		if priorityA != priorityB {
+			return priorityA < priorityB
+		}
+
+		return issues[i].ID < issues[j].ID
+	})
+
+*/
