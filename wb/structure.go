@@ -4,14 +4,17 @@
 
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"unsafe"
+)
 
 func main() {
 	user := struct {
-		balance       float64 // 8 байт
-		isTestProfile bool    // 1 байт + 7 padding
-		age           uint64  // 8 байт
-		isDesktop     bool    // 1 байт + 7 padding
+		balance       float64
+		isTestProfile bool
+		age           uint64
+		isDesktop     bool
 	}{
 		balance:       1.0,
 		isTestProfile: true,
@@ -19,7 +22,7 @@ func main() {
 		isDesktop:     true,
 	}
 
-	fmt.Println(user)
+	fmt.Println(unsafe.Sizeof(user))
 	// Наивно: 8+1+8+1 = 18
 	// Реально: 32 байта
 }
