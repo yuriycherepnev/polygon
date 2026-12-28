@@ -95,10 +95,10 @@ func (w *Worker) Send(ctx context.Context) error {
 	return err
 }
 
-func sendHTTP(messages []string) error {
+func sendHTTP(messages any) error {
 	return nil
 }
 
-func sendKafka(messages []string) error {
+func sendKafka(messages any) error {
 	return nil
 }
