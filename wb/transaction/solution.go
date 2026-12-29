@@ -31,11 +31,7 @@ type Worker struct {
 
 func (w *Worker) Send(ctx context.Context) error {
 	tx, err := w.db.BeginTx(ctx, nil)
-	if err != nil {
-		return err
-	}
 	defer tx.Rollback()
-
 	messages, err := tx.Query(`
 		SELECT id, retries, message
 		FROM transactional_queue
@@ -49,9 +45,7 @@ func (w *Worker) Send(ctx context.Context) error {
 	}
 
 	messagesIds := make([]int, 0) // Достаем ids
-
 	// Сканируем полученные записи
-
 	_, err = tx.Exec(`
 		UPDATE transactional_queue
 		SET status = 'PROCESSING'
@@ -60,13 +54,10 @@ func (w *Worker) Send(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-
 	if err := tx.Commit(); err != nil {
 		return err
 	}
-
 	// Получаем записи из аутбокса
-
 	err = sendHTTP(messages) // до 100 сообщений
 	if err != nil {
 		// добавлять в DLQ если retries достиг лимита
